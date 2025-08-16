@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.group34_cse213finalprojectfolder_2220851_2031035_retail_banking.id2031035.TellerViewController"
+            prefHeight="721.0" prefWidth="782.0">
+    <children>
+        <Button layoutX="547.0" layoutY="675.0" mnemonicParsing="false" onAction="#logOutButtonOnAction" style="-fx-background-color: #2a3f54; -fx-background-radius: 10;" text="LOG OUT FROM THE DASHBOARD" textFill="WHITE" />
+        <Label prefHeight="50.0" prefWidth="782.0" style="-fx-alignment: center; -fx-background-color: #2a3f54; -fx-padding: 10;" text="Teller Dashboard" textAlignment="CENTER" textFill="WHITE">
+            <font>
+                <Font name="System Bold" size="21.0" />
+            </font>
+        </Label>
+        <Pane layoutX="11.0" layoutY="60.0" prefHeight="650.0" prefWidth="362.0" style="-fx-background-color: #2a3f54; -fx-background-radius: 10;">
+            <children>
+                <TextField fx:id="accountNumberFromTellerFxid" layoutX="7.0" layoutY="30.0" prefHeight="26.0" prefWidth="262.0" promptText="Give  customer Account Number Here" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="5.0" layoutY="4.0" prefHeight="17.0" prefWidth="352.0" style="-fx-background-color: f5f7fa; -fx-alignment: center; -fx-background-radius: 10;" text="Account Number" textAlignment="CENTER" />
+                <Button layoutX="207.0" layoutY="105.0" mnemonicParsing="false" onAction="#depositeOnAction" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="Deposite" />
+                <TextField fx:id="depositeOrWithdrawFromTellerFxid" layoutX="8.0" layoutY="104.0" prefHeight="26.0" prefWidth="196.0" promptText="Give Deposite/ Withdraw Amount" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Button layoutX="273.0" layoutY="30.0" mnemonicParsing="false" onAction="#accounSearchOnAction" prefHeight="23.0" prefWidth="81.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="Search" />
+                <Text fx:id="accountFoundNameShowFromTellerFxid" fill="WHITE" layoutX="15.0" layoutY="79.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="328.0">
+                    <font>
+                        <Font size="12.0" />
+                    </font>
+                </Text>
+                <Button layoutX="282.0" layoutY="105.0" mnemonicParsing="false" onAction="#withdrawOnAction" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="Withdraw" />
+                <Separator layoutX="17.0" layoutY="85.0" prefHeight="17.0" prefWidth="328.0" />
+                <Separator layoutX="19.0" layoutY="145.0" prefHeight="17.0" prefWidth="328.0" />
+                <TextField fx:id="updatePhoneNumberFromTellerFxid" layoutX="11.0" layoutY="166.0" prefHeight="26.0" prefWidth="182.0" promptText="Give the new phone number" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Button layoutX="200.0" layoutY="166.0" mnemonicParsing="false" onAction="#updatePhoneNumberOnAction" prefHeight="26.0" prefWidth="148.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="Update Phone Number" />
+                <Separator layoutX="19.0" layoutY="206.0" prefHeight="17.0" prefWidth="328.0" />
+                <DatePicker fx:id="fromDateFromTellerFxid" layoutX="53.0" layoutY="244.0" prefHeight="26.0" prefWidth="130.0" style="-fx-background-color: f5f7fa;" />
+                <DatePicker fx:id="toDateFromTellerFxid" layoutX="53.0" layoutY="285.0" prefHeight="26.0" prefWidth="131.0" style="-fx-background-color: f5f7fa;" />
+                <Label layoutX="17.0" layoutY="248.0" text="From" textFill="WHITE" />
+                <Label layoutX="23.0" layoutY="290.0" text="To" textFill="WHITE" />
+                <Label layoutX="47.0" layoutY="222.0" prefHeight="17.0" prefWidth="303.0" text="Give the date to genarate statement" textFill="WHITE" />
+                <Button layoutX="201.0" layoutY="264.0" mnemonicParsing="false" onAction="#genarateStatementOnAction" prefHeight="25.0" prefWidth="132.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="Genarate Statement" />
+                <Button layoutX="113.0" layoutY="609.0" mnemonicParsing="false" onAction="#seeRecentTransactionOnAction" prefHeight="25.0" prefWidth="145.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="See Recent Transiction" />
+                <Separator layoutX="21.0" layoutY="315.0" prefHeight="17.0" prefWidth="328.0" />
+                <CheckBox fx:id="accoundClosedFromTellerFxid" layoutX="202.0" layoutY="332.0" mnemonicParsing="false" onAction="#closedAccountOnAction" style="-fx-background-color: f5f7fa; -fx-padding: 5; -fx-background-radius: 5;" text="Colsed Account" />
+                <CheckBox fx:id="smsAllertFromTellerFxid" layoutX="83.0" layoutY="332.0" mnemonicParsing="false" onAction="#smsAllertOnAction" style="-fx-background-color: f5f7fa; -fx-padding: 5; -fx-background-radius: 5;" text="On SMS Alert" />
+                <TableView fx:id="transactionTableView" layoutX="14.0" layoutY="371.0" prefHeight="218.0" prefWidth="334.0" style="-fx-background-color: #f5f7fa;">
+                    <columns>
+                        <TableColumn fx:id="dateColumnFromTeller" prefWidth="119.0" text="Date" />
+                        <TableColumn fx:id="amountColumnFromTeller" prefWidth="105.5" text="Amount" />
+                        <TableColumn fx:id="typeColumnFromTeller" prefWidth="108.5" text="Type" />
+                    </columns>
+                </TableView>
+                <Text fx:id="withdrawOrDepositeErrorFxid" fill="WHITE" layoutX="18.0" layoutY="145.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="322.0">
+                    <font>
+                        <Font size="12.0" />
+                    </font>
+                </Text>
+                <Text fx:id="numberUpdateErrorShowFxId" fill="WHITE" layoutX="18.0" layoutY="208.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="322.0">
+                    <font>
+                        <Font size="12.0" />
+                    </font>
+                </Text>
+            </children>
+        </Pane>
+        <Pane layoutX="383.0" layoutY="62.0" prefHeight="513.0" prefWidth="377.0" style="-fx-background-color: #2a3f54; -fx-background-radius: 10;">
+            <children>
+                <Label layoutX="6.0" layoutY="4.0" prefHeight="17.0" prefWidth="366.0" style="-fx-background-color: f5f7fa; -fx-alignment: center; -fx-background-radius: 10;" text="Create A New Customer Account Bellow" textAlignment="CENTER" />
+                <Button layoutX="147.0" layoutY="433.0" mnemonicParsing="false" onAction="#createAnewAccountFromTellerOnAction" prefHeight="24.0" prefWidth="155.0" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" text="Create A New Account" />
+                <TextField fx:id="fullNameFromTellerFxid" layoutX="140.0" layoutY="35.0" prefHeight="26.0" prefWidth="205.0" promptText="Write the full name" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="31.0" layoutY="39.0" prefHeight="18.0" prefWidth="69.0" text="Full Name:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="nidNumberFromTellerFxid" layoutX="141.0" layoutY="69.0" prefHeight="26.0" prefWidth="205.0" promptText="Write the NID Number" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="32.0" layoutY="73.0" prefHeight="18.0" prefWidth="82.0" text="NID Number:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <Label layoutX="32.0" layoutY="123.0" prefHeight="18.0" prefWidth="104.0" text="Present Address:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="phoneNumberFromTellerFxid" layoutX="141.0" layoutY="174.0" prefHeight="26.0" prefWidth="205.0" promptText="Write the phone number" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="32.0" layoutY="178.0" prefHeight="18.0" prefWidth="97.0" text="Phone Number:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="emailaddressFromTellerFxid" layoutX="141.0" layoutY="209.0" prefHeight="26.0" prefWidth="205.0" promptText="Write the email address" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="32.0" layoutY="212.0" prefHeight="18.0" prefWidth="93.0" text="Email Address:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="openingBalanceFromTellerFxid" layoutX="142.0" layoutY="245.0" prefHeight="26.0" prefWidth="205.0" promptText="Opening Balance" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="31.0" layoutY="249.0" prefHeight="18.0" prefWidth="104.0" text="Opening Balance:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <Label layoutX="33.0" layoutY="286.0" prefHeight="18.0" prefWidth="97.0" text="Account Status:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="nomineeNameFromTellerFxid" layoutX="144.0" layoutY="319.0" prefHeight="26.0" prefWidth="205.0" promptText="Write the full name" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="33.0" layoutY="323.0" prefHeight="18.0" prefWidth="104.0" text="Nominee Name:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="nomineeNidFromTellerFxid" layoutX="145.0" layoutY="355.0" prefHeight="26.0" prefWidth="205.0" promptText="Write the NID Number" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label layoutX="33.0" layoutY="359.0" prefHeight="18.0" prefWidth="104.0" text="Nominee NID:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextArea fx:id="presentAddressFromTellerFxid" layoutX="142.0" layoutY="104.0" prefHeight="60.0" prefWidth="205.0" promptText="Write the present address" style="-fx-background-color: f5f7fa; -fx-border-radius: 10;" />
+                <ComboBox fx:id="accountStatusFxidFromTeller" layoutX="143.0" layoutY="283.0" prefHeight="26.0" prefWidth="205.0" promptText="Account Status" style="-fx-background-color: f5f7fa; -fx-background-radius: 10;" />
+                <Label fx:id="accountCreatedSmsFromTellerFxid" layoutX="10.0" layoutY="484.0" prefHeight="13.0" prefWidth="362.0" textFill="WHITE">
+                    <font>
+                        <Font size="10.0" />
+                    </font>
+                </Label>
+                <Label layoutX="34.0" layoutY="393.0" prefHeight="18.0" prefWidth="104.0" text="Set SMS:" textFill="WHITE">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <CheckBox fx:id="smsAllertCheckBoxFromTellerFxid" layoutX="145.0" layoutY="389.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="124.0" style="-fx-background-color: f5f7fa; -fx-padding: 5; -fx-background-radius: 10;" text="On SMS Alert" />
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>
